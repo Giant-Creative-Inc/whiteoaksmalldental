@@ -130,7 +130,7 @@
 
 /*
  * Shared site sections reused on service-design landing pages (FAQ,
- * reviews, clinic finder, footer CTA, opening banner). Their Figma type
+ * reviews, clinic finder, footer CTA). Their Figma type
  * differs from the home and location pages, so it is scoped to the ad
  * landing template. Preset font-size classes use !important, hence the
  * !important on font-size here.
@@ -204,14 +204,6 @@
     line-height: 1.6;
   }
 
-  .footer-announcement-columns p:has(> strong) {
-    font-size: var(--wp--preset--font-size--b-5) !important;
-    letter-spacing: 1px;
-  }
-
-  .footer-announcement-columns .has-experience-card-copy-font-size {
-    line-height: 20px;
-  }
 }
 
 @variant max-tablet {
@@ -273,13 +265,5 @@
       line-height: 0.95;
     }
 
-    .footer-announcement-columns p:has(> strong) {
-      font-weight: 800;
-      letter-spacing: 1.92px;
-    }
-
-    .footer-announcement-columns .has-experience-card-copy-font-size {
-      line-height: 1.5;
-    }
   }
 }
