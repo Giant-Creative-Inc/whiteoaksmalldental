@@ -11,13 +11,9 @@
   @apply py-wp-48;
 }
 
-/*
- * Figma content column: 1224px wide, centred. Doubled class so it beats
- * core's `.is-layout-constrained > .alignwide` wide-size max-width.
- */
-.service-section__inner.service-section__inner {
+.service-section__inner {
   @apply mx-auto w-full;
-  max-width: 1224px;
+  max-width: var(--wp--style--global--wide-size);
 }
 
 /*
@@ -275,16 +271,11 @@
 /*
  * Ad landing spacing — matches the Figma service-page rhythm for the
  * hero and the reused site sections (FAQ, reviews, clinic finder and
- * footer CTA): a 1224px content column, 48px mobile / 120–130px desktop
+ * footer CTA): 48px mobile / 120–130px desktop
  * section padding, and no top padding where a section continues the
  * previous section's background.
  */
 .page-template-ad-landing {
-  :is(.home-faqs__inner, .location-reviews__inner, .experience-section__inner),
-  .footer-cta > .wp-block-cover__inner-container {
-    max-width: 1224px;
-  }
-
   /* FAQ */
   .home-faqs__list,
   .home-faqs__item {
@@ -360,14 +351,13 @@
 
 @variant desktop {
   .page-template-ad-landing {
-    /* Hero: text column on the 1224px grid, image flush to the edge. */
+    /* Hero: image flush to the edge, no column gap. */
     .invisalign-hero {
       gap: 0;
       min-height: clamp(700px, 59.23vw, 844px);
     }
 
     .invisalign-hero > .wp-block-column:first-child {
-      padding-left: max(0px, calc((100vw - 1224px) / 2 - var(--wp--preset--spacing--24)));
       padding-right: var(--wp--preset--spacing--48);
     }
 
