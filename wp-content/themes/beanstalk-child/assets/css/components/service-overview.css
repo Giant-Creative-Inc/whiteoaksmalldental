@@ -1,0 +1,88 @@
+@reference "../tailwind.css";
+
+/*
+ * Service Overview — intro copy beside a white "Common symptoms" card.
+ */
+
+.service-overview {
+  background: var(--wp--preset--color--experience-background);
+}
+
+.service-overview__grid {
+  @apply grid grid-cols-1 gap-wp-32;
+}
+
+.service-overview__grid > *,
+.service-overview__intro > *,
+.service-overview__card > * {
+  margin-block: 0;
+}
+
+.service-overview__intro {
+  @apply flex flex-col gap-wp-24;
+}
+
+.service-overview__intro .service-section__eyebrow {
+  font-weight: 400;
+  font-size: var(--wp--preset--font-size--b-6);
+}
+
+.service-overview__intro .service-section__heading {
+  color: var(--wp--preset--color--care-heading, #1b2e33);
+}
+
+.service-overview__card {
+  @apply flex flex-col gap-wp-20 bg-wp-white p-wp-24;
+}
+
+.service-overview__card-heading {
+  color: var(--wp--preset--color--primary-shade-600);
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: var(--wp--preset--font-size--h-4);
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.2;
+}
+
+.service-overview__note {
+  color: var(--wp--preset--color--primary-shade-600);
+  font-size: var(--wp--preset--font-size--b-4);
+  line-height: 26px;
+  opacity: 0.75;
+}
+
+.service-overview__card .wp-block-buttons {
+  @apply pt-wp-16;
+}
+
+@variant desktop {
+  .service-overview__grid {
+    @apply grid-cols-2 items-start;
+    gap: var(--wp--preset--spacing--80);
+  }
+
+  .service-overview__intro .service-section__eyebrow {
+    font-size: var(--wp--preset--font-size--b-5);
+  }
+
+  .service-overview__card {
+    @apply p-wp-48;
+  }
+}
+
+@variant max-desktop {
+  .service-overview__intro .service-section__eyebrow {
+    font-size: var(--wp--preset--font-size--b-5);
+    font-weight: 700;
+    letter-spacing: 2.5px;
+  }
+
+  .service-overview .service-section__lead {
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .service-overview__card-heading {
+    line-height: 30px;
+  }
+}

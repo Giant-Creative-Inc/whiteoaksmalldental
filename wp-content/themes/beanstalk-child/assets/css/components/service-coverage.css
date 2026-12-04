@@ -1,0 +1,203 @@
+@reference "../tailwind.css";
+
+/*
+ * Service Coverage — private insurance and CDCP panels, plus the
+ * "Also accepted" government programs row.
+ */
+
+.service-coverage {
+  background: var(--wp--preset--color--white);
+}
+
+.service-section .service-coverage__panels {
+  @apply grid grid-cols-1 gap-wp-16;
+  margin-top: var(--wp--preset--spacing--40);
+}
+
+.service-coverage__panel {
+  @apply flex flex-col gap-wp-20;
+  border: 1px solid var(--wp--preset--color--service-tabs-border);
+  color: var(--wp--preset--color--primary-shade-600);
+  padding: 24px;
+}
+
+.service-coverage__panel > *,
+.service-coverage__programs-lead > *,
+.service-coverage__program > * {
+  margin-block: 0;
+}
+
+.service-coverage__panel--tinted {
+  background: var(--wp--preset--color--primary-tint-900);
+  border-color: var(--wp--preset--color--primary-tint-900);
+}
+
+.service-coverage__panel .service-section__eyebrow {
+  color: var(--wp--preset--color--primary-shade-300);
+}
+
+.service-coverage__panel--tinted .service-section__eyebrow {
+  color: var(--wp--preset--color--primary);
+}
+
+.service-coverage__title {
+  @apply m-0;
+  color: var(--wp--preset--color--primary-shade-600);
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -1px;
+  line-height: 1.15;
+}
+
+.service-coverage__copy {
+  font-size: var(--wp--preset--font-size--b-4);
+  line-height: 1.65;
+}
+
+.service-coverage__bring {
+  color: var(--wp--preset--color--primary-shade-600);
+  font-family: var(--wp--preset--font-family--button);
+  font-size: var(--wp--preset--font-size--b-6);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  line-height: 18px;
+  margin-bottom: -12px !important;
+  padding-top: 8px;
+  text-transform: uppercase;
+}
+
+.service-section .service-coverage__programs {
+  @apply grid grid-cols-1 gap-wp-24;
+  border: 1px solid var(--wp--preset--color--service-tabs-border);
+  margin-top: var(--wp--preset--spacing--16);
+  padding: 24px;
+}
+
+.service-coverage__programs > * {
+  margin-block: 0;
+}
+
+.service-coverage__programs-lead {
+  @apply flex flex-col items-start gap-wp-24;
+}
+
+.service-coverage__programs-heading {
+  @apply m-0;
+  color: var(--wp--preset--color--primary-shade-600);
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -1px;
+  line-height: 1.25;
+}
+
+.service-coverage__program-list {
+  @apply grid grid-cols-1 gap-wp-16;
+}
+
+.service-coverage__program {
+  @apply flex flex-col gap-wp-8;
+  background: var(--wp--preset--color--primary-tint-900);
+  padding: 20px 16px;
+}
+
+.service-coverage__program-name {
+  color: var(--wp--preset--color--primary);
+  font-family: var(--wp--preset--font-family--button);
+  font-size: var(--wp--preset--font-size--b-6);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  line-height: 18px;
+  text-transform: uppercase;
+}
+
+.service-coverage__program-copy {
+  color: var(--wp--preset--color--primary-shade-600);
+  font-size: 15px;
+  line-height: 22px;
+}
+
+@variant tablet {
+  .service-coverage__program-list {
+    @apply grid-cols-2;
+  }
+}
+
+@variant desktop {
+  .service-coverage {
+    padding-bottom: 128px;
+  }
+
+  .service-section .service-coverage__panels {
+    @apply grid-cols-2;
+    margin-top: var(--wp--preset--spacing--64);
+  }
+
+  .service-coverage__panel {
+    padding: 48px;
+  }
+
+  .service-coverage__title {
+    font-size: 36px;
+    line-height: 40px;
+  }
+
+  .service-coverage__copy {
+    font-size: var(--wp--preset--font-size--b-3);
+    line-height: 29.7px;
+  }
+
+  .service-section .service-coverage__programs {
+    gap: var(--wp--preset--spacing--32);
+    padding: 40px 48px;
+  }
+
+  .service-coverage__programs-heading {
+    font-size: 26px;
+    line-height: 32px;
+  }
+
+  .service-coverage__program-list {
+    @apply grid-cols-4 items-stretch;
+  }
+
+  .service-coverage__program {
+    padding: 24px 12px;
+  }
+}
+
+@variant wide {
+  .service-section .service-coverage__programs {
+    @apply items-center;
+    gap: var(--wp--preset--spacing--48);
+    grid-template-columns: 380px minmax(0, 1fr);
+  }
+}
+
+@variant max-desktop {
+  .service-coverage__title {
+    font-size: 26px;
+    letter-spacing: -0.5px;
+    line-height: 30px;
+  }
+
+  .service-coverage__copy {
+    line-height: 26px;
+  }
+
+  .service-coverage__programs-heading {
+    line-height: 28px;
+  }
+}
+
+@variant max-tablet {
+  .service-coverage .service-section__header .service-section__eyebrow {
+    letter-spacing: 1.5px;
+  }
+
+  .service-coverage .service-section__heading {
+    letter-spacing: -1px;
+    line-height: 34px;
+  }
+}

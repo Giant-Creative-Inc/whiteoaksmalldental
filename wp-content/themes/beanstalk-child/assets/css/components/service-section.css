@@ -1,0 +1,285 @@
+@reference "../tailwind.css";
+
+/*
+ * Service Section — shared shell for service-page content sections
+ * (Wisdom Teeth and future service landing pages). Provides the section
+ * rhythm, the eyebrow / heading / lead header, and the "✦" feature list
+ * used by the overview, pricing and coverage components.
+ */
+
+.service-section {
+  @apply py-wp-64;
+}
+
+.service-section__inner {
+  @apply mx-auto w-full;
+  max-width: var(--wp--style--global--wide-size);
+}
+
+/*
+ * Spacing inside service sections comes from the component gaps and
+ * margins below, so drop the core flow-layout margins on every nested
+ * group. Component margin rules are prefixed with .service-section so
+ * they win over this reset.
+ */
+.service-section :where(.is-layout-flow, .wp-block-group) > * {
+  margin-block: 0;
+}
+
+/* Header: stacked on mobile, heading + lead side by side on desktop. */
+.service-section__header {
+  @apply flex flex-col gap-wp-24;
+}
+
+.service-section__header-main {
+  @apply flex flex-col gap-wp-12;
+}
+
+.service-section__eyebrow {
+  @apply m-0 uppercase;
+  color: var(--wp--preset--color--primary);
+  font-family: var(--wp--preset--font-family--button);
+  font-size: var(--wp--preset--font-size--b-6);
+  font-weight: 700;
+  letter-spacing: 2.64px;
+  line-height: var(--wp--custom--line-height--button);
+}
+
+.service-section__heading {
+  @apply m-0;
+  color: var(--wp--preset--color--primary-shade-600);
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: var(--wp--preset--font-size--location-reviews-heading);
+  font-weight: 400;
+  letter-spacing: var(--wp--custom--letter-spacing--location-reviews-heading);
+  line-height: clamp(36px, 4.94vw, 71.136px);
+}
+
+.service-section__heading em {
+  color: var(--wp--preset--color--primary);
+  font-style: italic;
+}
+
+.service-section__lead {
+  color: var(--wp--preset--color--primary-shade-600);
+  font-size: var(--wp--preset--font-size--b-4);
+  line-height: 1.65;
+}
+
+/* "✦" feature list (core/list). */
+.service-list {
+  @apply m-0 list-none p-0;
+}
+
+.service-list > li {
+  @apply m-0 flex items-start gap-wp-12 py-wp-12;
+  border-bottom: 1px solid var(--wp--preset--color--service-tabs-border);
+  color: var(--wp--preset--color--primary-shade-600);
+  font-size: 15px;
+  line-height: 22px;
+}
+
+.service-list > li::before {
+  color: var(--wp--preset--color--primary);
+  content: "✦";
+  flex: none;
+  font-family: var(--wp--preset--font-family--button);
+  font-size: 12px;
+}
+
+.service-list--strong > li {
+  border-bottom-color: var(--wp--preset--color--primary);
+}
+
+.service-list--soft > li {
+  @apply py-wp-8;
+  border-bottom-color: var(--wp--preset--color--primary-tint-600);
+}
+
+.service-list--inverse > li {
+  border-bottom-color: rgb(255 255 255 / 0.25);
+  color: var(--wp--preset--color--white);
+}
+
+.service-list--inverse > li::before {
+  color: rgb(255 255 255 / 0.7);
+}
+
+@variant desktop {
+  .service-section {
+    @apply py-wp-120;
+  }
+
+  .service-section__header {
+    @apply grid items-end;
+    gap: var(--wp--preset--spacing--48);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 540px);
+  }
+
+  .service-section__lead {
+    font-size: var(--wp--preset--font-size--b-3);
+    line-height: 29.7px;
+  }
+}
+
+@variant max-tablet {
+  .service-section__heading {
+    letter-spacing: 0;
+  }
+}
+
+/*
+ * Shared site sections reused on service-design landing pages (FAQ,
+ * reviews, clinic finder, footer CTA, opening banner). Their Figma type
+ * differs from the home and location pages, so it is scoped to the ad
+ * landing template. Preset font-size classes use !important, hence the
+ * !important on font-size here.
+ */
+.page-template-ad-landing {
+  .invisalign-hero .rank-math-breadcrumb :is(a, span) {
+    font-size: var(--wp--preset--font-size--b-5);
+    letter-spacing: 1px;
+  }
+
+  .invisalign-hero h1 {
+    font-size: clamp(40px, calc(14.197183px + 5.814085cqw), 97.92px) !important;
+    letter-spacing: 0;
+    line-height: 1.1;
+  }
+
+  .invisalign-hero .has-hero-lead-font-size {
+    line-height: 24px;
+  }
+
+  .home-faqs__eyebrow {
+    font-size: var(--wp--preset--font-size--b-5) !important;
+    letter-spacing: 2.5px;
+    line-height: 18px;
+  }
+
+  .home-faqs__heading {
+    font-size: var(--wp--preset--font-size--first-visit-heading) !important;
+    letter-spacing: 0;
+    line-height: clamp(36px, 4.56vw, 64.296px);
+  }
+
+  .home-faqs__copy {
+    line-height: 20.4px;
+  }
+
+  .home-faqs__item summary em {
+    font-size: var(--wp--preset--font-size--b-5);
+    line-height: 18px;
+  }
+
+  .home-faqs__item summary span {
+    font-weight: 400;
+    line-height: 1.25;
+  }
+
+  .home-faqs__answer {
+    line-height: 24.05px;
+  }
+
+  .location-reviews__eyebrow {
+    letter-spacing: 2.5px;
+  }
+
+  .location-reviews__heading {
+    line-height: clamp(36px, 4.94vw, 71.136px);
+  }
+
+  .experience-section__eyebrow,
+  .experience-card__eyebrow {
+    font-size: var(--wp--preset--font-size--b-5);
+  }
+
+  .footer-cta__heading {
+    font-size: clamp(32px, calc(14.197183px + 5.814085cqw), 97.92px) !important;
+    letter-spacing: 0;
+    line-height: 1.1875;
+  }
+
+  .footer-cta__copy {
+    line-height: 1.6;
+  }
+
+  .footer-announcement-columns p:has(> strong) {
+    font-size: var(--wp--preset--font-size--b-5) !important;
+    letter-spacing: 1px;
+  }
+
+  .footer-announcement-columns .has-experience-card-copy-font-size {
+    line-height: 20px;
+  }
+}
+
+@variant max-tablet {
+  .page-template-ad-landing .footer-cta__heading {
+    font-size: 32px !important;
+  }
+}
+
+@variant max-tablet {
+  .page-template-ad-landing {
+    .location-reviews__heading {
+      letter-spacing: 0;
+    }
+
+    .experience-section__intro {
+      font-size: var(--wp--preset--font-size--b-4) !important;
+    }
+  }
+}
+
+@variant desktop {
+  .page-template-ad-landing {
+    .invisalign-hero h1 {
+      letter-spacing: -0.045em;
+      line-height: 0.95;
+    }
+
+    .invisalign-hero .has-hero-lead-font-size {
+      line-height: 1.2;
+    }
+
+    .home-faqs__eyebrow {
+      letter-spacing: 2.64px;
+    }
+
+    .home-faqs__heading {
+      letter-spacing: -0.045em;
+    }
+
+    .home-faqs__item summary span {
+      font-size: 27px;
+      line-height: 40.5px;
+    }
+
+    .home-faqs__answer {
+      letter-spacing: -0.0762px;
+    }
+
+    .experience-section__eyebrow {
+      letter-spacing: 2.64px;
+    }
+
+    .experience-card__eyebrow {
+      letter-spacing: 2.16px;
+    }
+
+    .footer-cta__heading {
+      letter-spacing: -0.045em;
+      line-height: 0.95;
+    }
+
+    .footer-announcement-columns p:has(> strong) {
+      font-weight: 800;
+      letter-spacing: 1.92px;
+    }
+
+    .footer-announcement-columns .has-experience-card-copy-font-size {
+      line-height: 1.5;
+    }
+  }
+}
