@@ -213,6 +213,12 @@
     width: 164.086px;
   }
 
+  /* Phone-number CTA (Emergency landing page) sizes to its label. */
+  .site-header__cta .site-header__call {
+    gap: var(--wp--preset--spacing--12) !important;
+    width: auto !important;
+  }
+
   @variant desktop {
     .site-header__services::after {
       @apply absolute inset-x-0;

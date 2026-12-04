@@ -67,22 +67,38 @@ function white_oaks_ad_landing_body_class( $classes ) {
 }
 add_filter( 'body_class', 'white_oaks_ad_landing_body_class' );
 
+/**
+ * Whether the landing page still uses the original paid-media layout.
+ *
+ * Pages rebuilt to the service-page design use the full site header, footer
+ * and component styles only. Pages that still contain the original landing
+ * sections keep the isolated landing bundle until their content is rebuilt.
+ *
+ * @return bool
+ */
+function white_oaks_ad_landing_is_legacy() {
+	if ( is_admin() ) {
+		$id = isset( $_GET['post'] ) ? absint( wp_unslash( $_GET['post'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+	} else {
+		$id = get_queried_object_id();
+	}
+	$post    = $id ? get_post( $id ) : null;
+	$content = $post instanceof WP_Post ? (string) $post->post_content : '';
+
+	return 1 === preg_match( '/\blanding-(?:hero|statistics|faqs|first-visit|pricing)\b/', $content );
+}
+
 /** @return void */
 function white_oaks_ad_landing_assets() {
-	if ( ! white_oaks_ad_landing_context() ) {
+	if ( ! white_oaks_ad_landing_context() || ! white_oaks_ad_landing_is_legacy() ) {
 		return;
 	}
 	if ( ! is_admin() ) {
-		// The isolated bundle contains the approved landing equivalents. In
-		// particular, production's old !important header-logo rule must not
-		// compete with the landing header. Keep those files intact elsewhere.
-		foreach ( array( 'beanstalk-child', 'white-oaks-shared', 'white-oaks-component-clinic-gallery', 'white-oaks-component-first-visit', 'white-oaks-component-forms' ) as $handle ) {
+		// The full site header and footer rely on the site stylesheets, so
+		// they stay queued. Only the component files the isolated bundle
+		// replaces are removed.
+		foreach ( array( 'white-oaks-component-clinic-gallery', 'white-oaks-component-first-visit', 'white-oaks-component-forms' ) as $handle ) {
 			wp_dequeue_style( $handle );
-		}
-		foreach ( wp_styles()->queue as $handle ) {
-			if ( str_starts_with( $handle, 'white-oaks-component-' ) ) {
-				wp_dequeue_style( $handle );
-			}
 		}
 	}
 
@@ -135,13 +151,15 @@ function white_oaks_ad_landing_render( $html, $block ) {
 
 	$name = $block['blockName'] ?? '';
 	$classes = $block['attrs']['className'] ?? '';
-	if ( 'core/button' === $name && is_page( 'emergency' ) && str_contains( $classes, 'site-header__cta' ) ) {
+	// The full site header puts the class on the Buttons wrapper.
+	if ( in_array( $name, array( 'core/button', 'core/buttons' ), true ) && is_page( 'emergency' ) && str_contains( $classes, 'site-header__cta' ) ) {
 		$tags = new WP_HTML_Tag_Processor( $html );
 		if ( $tags->next_tag( 'A' ) ) {
 			$tags->set_attribute( 'href', 'tel:+15196866200' );
+			$tags->add_class( 'site-header__call' );
 		}
 		$html = $tags->get_updated_html();
-		return str_replace( array( 'Book Appointment', 'Call Us' ), array( 'Call (519) 686-6200', 'Call Now' ), $html );
+		return str_replace( array( 'Book a Visit', 'Book Appointment', 'Call Us' ), array( 'Call (519) 686-6200', 'Call (519) 686-6200', 'Call Now' ), $html );
 	}
 
 	if ( ! in_array( $name, array( 'white-oaks/patient-stories', 'core/cover', 'core/group' ), true ) ) {
