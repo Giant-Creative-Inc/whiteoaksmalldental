@@ -5,13 +5,15 @@
  * "Also accepted" government programs row.
  */
 
-.service-coverage {
+.service-section.service-coverage {
+  padding-top: 0;
+  padding-bottom: 96px;
   background: var(--wp--preset--color--white);
 }
 
 .service-section .service-coverage__panels {
   @apply grid grid-cols-1 gap-wp-16;
-  margin-top: var(--wp--preset--spacing--40);
+  margin-top: var(--wp--preset--spacing--32);
 }
 
 .service-coverage__panel {
@@ -125,7 +127,7 @@
 }
 
 @variant desktop {
-  .service-coverage {
+  .service-section.service-coverage {
     padding-bottom: 128px;
   }
 

@@ -10,8 +10,9 @@
 }
 
 .service-section .service-pricing__cards {
-  @apply grid grid-cols-1 gap-wp-48;
-  margin-top: var(--wp--preset--spacing--40);
+  @apply grid grid-cols-1;
+  gap: 56px;
+  margin-top: var(--wp--preset--spacing--32);
 }
 
 .service-pricing__card {
@@ -136,10 +137,6 @@
 }
 
 @variant desktop {
-  .service-pricing {
-    padding-bottom: 0;
-  }
-
   .service-section .service-pricing__cards {
     @apply grid-cols-2 items-stretch;
     gap: var(--wp--preset--spacing--16);

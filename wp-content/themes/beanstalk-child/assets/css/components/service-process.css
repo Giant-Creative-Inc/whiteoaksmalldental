@@ -21,7 +21,7 @@
 }
 
 .service-process__aside {
-  @apply flex flex-col items-start gap-wp-24;
+  @apply flex flex-col items-start gap-wp-12;
 }
 
 .service-process__aside > * {
@@ -40,8 +40,8 @@
 }
 
 .service-section .service-process__steps {
-  @apply grid grid-cols-1 gap-wp-24;
-  margin-top: var(--wp--preset--spacing--40);
+  @apply grid grid-cols-1 gap-wp-12;
+  margin-top: var(--wp--preset--spacing--32);
 }
 
 .service-process__step {
@@ -100,12 +100,21 @@
 }
 
 @variant desktop {
-  .service-process {
+  .service-section.service-process {
     padding-block: 130px;
+  }
+
+  .service-process .service-section__header-main {
+    gap: 28px;
+  }
+
+  .service-process__aside {
+    gap: var(--wp--preset--spacing--24);
   }
 
   .service-section .service-process__steps {
     @apply grid-cols-4;
+    gap: var(--wp--preset--spacing--24);
     margin-top: var(--wp--preset--spacing--72);
   }
 
@@ -128,6 +137,23 @@
 }
 
 @variant max-desktop {
+  .service-process__step {
+    padding: 28px 24px;
+  }
+
+  .service-process__number {
+    padding-bottom: var(--wp--preset--spacing--16);
+  }
+
+  .service-process__label {
+    margin-top: var(--wp--preset--spacing--20) !important;
+  }
+
+  .service-process__title,
+  .service-process__copy {
+    margin-top: var(--wp--preset--spacing--8) !important;
+  }
+
   .service-process .service-section__eyebrow {
     font-weight: 700;
     letter-spacing: 2.5px;

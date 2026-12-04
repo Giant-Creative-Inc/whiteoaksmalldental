@@ -9,7 +9,7 @@
 }
 
 .service-explore__header {
-  @apply flex flex-col items-start gap-wp-24;
+  @apply flex flex-col items-start gap-wp-12;
 }
 
 .service-explore__header > *,
@@ -18,7 +18,7 @@
 }
 
 .service-explore__header-main {
-  @apply flex flex-col gap-wp-16;
+  @apply flex flex-col gap-wp-12;
 }
 
 .service-explore .service-section__eyebrow {
@@ -31,8 +31,8 @@
 }
 
 .service-section .service-explore__cards {
-  @apply grid grid-cols-1 gap-wp-24;
-  margin-top: var(--wp--preset--spacing--40);
+  @apply grid grid-cols-1 gap-wp-20;
+  margin-top: var(--wp--preset--spacing--32);
 }
 
 .service-explore__card {
@@ -46,7 +46,7 @@
 }
 
 .service-explore__media {
-  @apply m-0 h-[220px] w-full overflow-hidden;
+  @apply m-0 h-[260px] w-full overflow-hidden;
 }
 
 .service-explore__media img {
@@ -54,7 +54,7 @@
 }
 
 .service-explore__content {
-  @apply flex flex-col gap-wp-16 p-wp-24;
+  @apply flex flex-col gap-wp-16 p-wp-32;
 }
 
 .service-explore__content > * {

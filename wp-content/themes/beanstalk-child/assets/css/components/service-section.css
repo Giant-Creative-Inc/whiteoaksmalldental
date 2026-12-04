@@ -8,12 +8,16 @@
  */
 
 .service-section {
-  @apply py-wp-64;
+  @apply py-wp-48;
 }
 
-.service-section__inner {
+/*
+ * Figma content column: 1224px wide, centred. Doubled class so it beats
+ * core's `.is-layout-constrained > .alignwide` wide-size max-width.
+ */
+.service-section__inner.service-section__inner {
   @apply mx-auto w-full;
-  max-width: var(--wp--style--global--wide-size);
+  max-width: 1224px;
 }
 
 /*
@@ -28,7 +32,7 @@
 
 /* Header: stacked on mobile, heading + lead side by side on desktop. */
 .service-section__header {
-  @apply flex flex-col gap-wp-24;
+  @apply flex flex-col gap-wp-12;
 }
 
 .service-section__header-main {
@@ -265,5 +269,172 @@
       line-height: 0.95;
     }
 
+  }
+}
+
+/*
+ * Ad landing spacing — matches the Figma service-page rhythm for the
+ * hero and the reused site sections (FAQ, reviews, clinic finder and
+ * footer CTA): a 1224px content column, 48px mobile / 120–130px desktop
+ * section padding, and no top padding where a section continues the
+ * previous section's background.
+ */
+.page-template-ad-landing {
+  :is(.home-faqs__inner, .location-reviews__inner, .experience-section__inner),
+  .footer-cta > .wp-block-cover__inner-container {
+    max-width: 1224px;
+  }
+
+  /* FAQ */
+  .home-faqs__list,
+  .home-faqs__item {
+    margin-block: 0;
+  }
+
+  .home-faqs__item summary {
+    min-height: 83px;
+    padding-block: 20px;
+  }
+
+  /* Reviews and clinic finder continue the FAQ background. */
+  .location-reviews {
+    padding-top: 0;
+  }
+
+  .experience-section__inner > * {
+    margin-block: 0;
+  }
+
+  /* Hero */
+  .invisalign-hero .rank-math-breadcrumb p {
+    margin-block: 0;
+  }
+}
+
+@variant max-desktop {
+  .page-template-ad-landing .invisalign-hero .rank-math-breadcrumb p {
+    line-height: 19px;
+  }
+}
+
+@variant max-desktop {
+  .page-template-ad-landing {
+    .invisalign-hero {
+      gap: var(--wp--preset--spacing--24);
+      padding-block: 20px;
+    }
+
+    .invisalign-hero > .wp-block-column:first-child {
+      gap: 0;
+    }
+
+    .invisalign-hero > .wp-block-column:first-child > * {
+      margin-block: 0;
+    }
+
+    .invisalign-hero > .wp-block-column:first-child > .wp-block-heading {
+      margin-top: var(--wp--preset--spacing--24);
+    }
+
+    .invisalign-hero > .wp-block-column:first-child > .has-hero-lead-font-size {
+      margin-top: var(--wp--preset--spacing--16);
+    }
+
+    .invisalign-hero > .wp-block-column:first-child > .wp-block-buttons {
+      margin-top: var(--wp--preset--spacing--24);
+    }
+
+    .location-reviews {
+      padding-bottom: var(--wp--preset--spacing--48);
+    }
+  }
+}
+
+@variant max-tablet {
+  .page-template-ad-landing .invisalign-hero__media img {
+    aspect-ratio: auto !important;
+    height: 240px;
+    object-fit: cover;
+  }
+}
+
+@variant desktop {
+  .page-template-ad-landing {
+    /* Hero: text column on the 1224px grid, image flush to the edge. */
+    .invisalign-hero {
+      gap: 0;
+      min-height: clamp(700px, 59.23vw, 844px);
+    }
+
+    .invisalign-hero > .wp-block-column:first-child {
+      padding-left: max(0px, calc((100vw - 1224px) / 2 - var(--wp--preset--spacing--24)));
+      padding-right: var(--wp--preset--spacing--48);
+    }
+
+    .invisalign-hero > .wp-block-column:first-child > * {
+      max-width: 614px;
+    }
+
+    .invisalign-hero__media,
+    .invisalign-hero__media img {
+      height: clamp(700px, 59.23vw, 844px);
+      max-height: none;
+      min-height: 0;
+    }
+
+    .invisalign-hero__media img {
+      aspect-ratio: auto !important;
+      width: 100%;
+    }
+
+    /* FAQ: 372px intro, 130px gap, list fills the rest. */
+    .home-faqs__inner {
+      gap: 130px;
+      grid-template-columns: 372px minmax(0, 1fr);
+    }
+
+    .home-faqs__intro {
+      gap: 0;
+    }
+
+    .home-faqs__heading {
+      margin-top: 28px;
+    }
+
+    .home-faqs__item summary {
+      min-height: 104px;
+      padding-block: 25px;
+    }
+
+    .home-faqs__item summary strong {
+      height: 54px;
+      width: 54px;
+    }
+
+    .location-reviews {
+      padding-bottom: var(--wp--preset--spacing--120);
+    }
+
+    .experience-section {
+      padding-top: 0;
+    }
+
+    .experience-section__title {
+      margin-top: 28px;
+    }
+
+    /* Footer CTA: 130px padding, 38px rhythm, 18px lead-in above heading. */
+    .footer-cta {
+      padding-block: 130px;
+    }
+
+    .footer-cta .footer-cta__content {
+      gap: 38px !important;
+      padding-top: 56px;
+    }
+
+    .footer-cta .footer-cta__buttons {
+      padding-top: 38px;
+    }
   }
 }

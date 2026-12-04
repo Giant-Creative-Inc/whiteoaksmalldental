@@ -5,7 +5,7 @@
  * separated by a top rule. Stacks to a single column on mobile.
  */
 
-.service-reasons {
+.service-section.service-reasons {
   background: var(--wp--preset--color--experience-background);
   padding-top: 0;
 }
@@ -16,7 +16,7 @@
 
 .service-section .service-reasons__list {
   @apply grid grid-cols-1 gap-wp-24;
-  margin-top: var(--wp--preset--spacing--48);
+  margin-top: var(--wp--preset--spacing--32);
 }
 
 .service-reasons__item {
@@ -65,9 +65,6 @@
 }
 
 @variant desktop {
-  .service-reasons {
-    padding-top: 0;
-  }
 
   .service-section .service-reasons__list {
     @apply grid-cols-4;
@@ -85,6 +82,21 @@
 }
 
 @variant max-desktop {
+  .service-reasons__item {
+    @apply gap-wp-12;
+  }
+
+  .service-section .service-reasons__icon {
+    height: 56px;
+    margin-bottom: 0;
+    width: 56px;
+  }
+
+  .service-reasons__icon img {
+    height: 28px;
+    width: 28px;
+  }
+
   .service-reasons__title {
     line-height: 28px;
   }
