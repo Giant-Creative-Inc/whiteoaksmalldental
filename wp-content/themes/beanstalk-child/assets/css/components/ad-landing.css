@@ -193,11 +193,11 @@
   @apply wp-columns-up:text-right;
 }
 
-.wp-block-template-part:has(> .landing-header) + main :is(#book-appointment, #landing-appointment-form) {
+.page-template-ad-landing main :is(#book-appointment, #landing-appointment-form) {
   @apply scroll-mt-wp-96;
 }
 
-.admin-bar .wp-block-template-part:has(> .landing-header) + main :is(#book-appointment, #landing-appointment-form) {
+.admin-bar .page-template-ad-landing main :is(#book-appointment, #landing-appointment-form) {
   @apply scroll-mt-wp-128;
 }
 

@@ -211,6 +211,12 @@
     justify-self: end;
   }
 
+  /* Phone-number CTA (Emergency landing page) sizes to its label. */
+  .site-header__cta .site-header__call {
+    gap: var(--wp--preset--spacing--12) !important;
+    width: auto !important;
+  }
+
   .site-header__cta .wp-block-button__link {
     @apply gap-0 justify-between;
     font-size: 12px;

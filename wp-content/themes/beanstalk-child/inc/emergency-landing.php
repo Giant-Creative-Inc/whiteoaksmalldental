@@ -35,3 +35,27 @@ add_filter(
 	10,
 	2
 );
+
+/*
+ * The full site header (used by the ad-landing template) puts the
+ * site-header__cta class on the Buttons wrapper, so swap its booking link
+ * for a call link there too.
+ */
+add_filter(
+	'render_block_core/buttons',
+	static function ( $html, $block ) {
+		if ( ! is_page( 'emergency' ) || ! str_contains( $block['attrs']['className'] ?? '', 'site-header__cta' ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
+			return $html;
+		}
+
+		$tags = new WP_HTML_Tag_Processor( $html );
+		if ( $tags->next_tag( 'A' ) ) {
+			$tags->set_attribute( 'href', 'tel:+15196866200' );
+			$tags->add_class( 'site-header__call' );
+		}
+
+		return str_replace( 'Book a Visit', 'Call (519) 686-6200', $tags->get_updated_html() );
+	},
+	10,
+	2
+);
