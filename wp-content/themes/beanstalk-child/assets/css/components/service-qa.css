@@ -68,7 +68,8 @@
 }
 @variant tablet {
   .postid-733 .invisalign-hero__media img { @apply object-service-denture-hero; }
-  :is(.single-service, .page-template-ad-landing) :is(.footer-cta__phone, .landing-appointment-cta__phone) .wp-block-button__link { @apply bg-wp-white; }
+  /* White from tablet up, so it reads as a button: match the primary button's 54px min-height (theme.json button element). */
+  :is(.single-service, .page-template-ad-landing) :is(.footer-cta__phone, .landing-appointment-cta__phone) .wp-block-button__link { @apply bg-wp-white min-h-[54px]; }
 }
 @variant desktop {
   .postid-750 .invisalign-hero__media img { @apply object-service-wisdom-hero-desktop origin-service-wisdom-hero-desktop scale-(--wp--custom--service-qa--wisdom-hero-desktop-scale); }
