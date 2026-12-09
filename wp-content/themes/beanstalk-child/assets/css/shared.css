@@ -45,7 +45,7 @@
     @apply my-0;
   }
 
-  .invisalign-hero .rank-math-breadcrumb p {
+  .invisalign-hero .wp-block-beanstalk-breadcrumbs ol {
     @apply my-0! leading-button;
   }
 
@@ -97,28 +97,28 @@
   @apply px-site-gutter;
 }
 
-.rank-math-breadcrumb {
+/* Breadcrumbs block (Beanstalk parent): links and grouping labels in shade 300, separators and the current page in shade 600. */
+.wp-block-beanstalk-breadcrumbs {
   @apply uppercase;
   font-family: var(--wp--preset--font-family--button);
-}
-
-.rank-math-breadcrumb span {
-  font-family: var(--wp--preset--font-family--button);
-  color: var(--wp--preset--color--primary-shade-600);
+  font-size: var(--wp--preset--font-size--b-6);
   letter-spacing: var(--wp--custom--letter-spacing--footer-legal-desktop);
-    font-size: var(--wp--preset--font-size--b-6);
+  color: var(--wp--preset--color--primary-shade-300);
 }
 
-.rank-math-breadcrumb a {
+.wp-block-beanstalk-breadcrumbs li + li::before {
+  @apply opacity-100;
+  color: var(--wp--preset--color--primary-shade-600);
+}
+
+.wp-block-beanstalk-breadcrumbs a {
   @apply no-underline;
   color: var(--wp--preset--color--primary-shade-300);
-  letter-spacing: var(--wp--custom--letter-spacing--footer-legal-desktop);
-  font-family: var(--wp--preset--font-family--button);
-  font-size: var(--wp--preset--font-size--b-6);
 }
 
-.rank-math-breadcrumb .last {
-  @apply no-underline font-bold;
+.wp-block-beanstalk-breadcrumbs [aria-current="page"] {
+  @apply font-bold;
+  color: var(--wp--preset--color--primary-shade-600);
 }
 
 :is(.footer-cta, .landing-appointment-cta) > .wp-block-cover__inner-container {

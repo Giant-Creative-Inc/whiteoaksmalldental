@@ -1,0 +1,15 @@
+/* Breadcrumbs block: an inline list; colours and type come from block supports. */
+.wp-block-beanstalk-breadcrumbs ol {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 0.5em;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.wp-block-beanstalk-breadcrumbs li + li::before {
+	content: "/" / "";
+	margin-inline-end: 0.5em;
+	opacity: 0.6;
+}

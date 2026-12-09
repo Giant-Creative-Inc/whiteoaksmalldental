@@ -136,7 +136,7 @@
  * !important on font-size here.
  */
 .page-template-ad-landing {
-  .invisalign-hero .rank-math-breadcrumb :is(a, span) {
+  .invisalign-hero .wp-block-beanstalk-breadcrumbs {
     font-size: var(--wp--preset--font-size--b-5);
     letter-spacing: 1px;
   }
@@ -297,13 +297,13 @@
   }
 
   /* Hero */
-  .invisalign-hero .rank-math-breadcrumb p {
+  .invisalign-hero .wp-block-beanstalk-breadcrumbs ol {
     margin-block: 0;
   }
 }
 
 @variant max-desktop {
-  .page-template-ad-landing .invisalign-hero .rank-math-breadcrumb p {
+  .page-template-ad-landing .invisalign-hero .wp-block-beanstalk-breadcrumbs ol {
     line-height: 19px;
   }
 }

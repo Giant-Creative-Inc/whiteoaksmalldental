@@ -359,6 +359,8 @@ function white_oaks_unlink_noindex_parent_breadcrumbs( $crumbs ) {
 	return $crumbs;
 }
 add_filter( 'rank_math/frontend/breadcrumb/items', 'white_oaks_unlink_noindex_parent_breadcrumbs' );
+// The Breadcrumbs block's editor preview follows the same rule.
+add_filter( 'beanstalk_breadcrumb_crumbs', 'white_oaks_unlink_noindex_parent_breadcrumbs' );
 
 /**
  * Keeps the Service Tabs interaction module available before user input.

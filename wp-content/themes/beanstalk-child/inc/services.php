@@ -165,6 +165,15 @@ add_filter( 'query_loop_block_query_vars', static function ( $query, $block ) {
 		$query['post_parent'] = get_queried_object_id();
 		return $query;
 	}
+	if ( 'white-oaks/other-pillars' === ( $block->context['query']['whiteOaksContext'] ?? '' ) ) {
+		$query['post_type']      = 'service';
+		$query['post_status']    = 'publish';
+		$query['post_parent']    = 0;
+		$query['post__not_in']   = array( get_queried_object_id() );
+		$query['orderby']        = array( 'menu_order' => 'ASC', 'title' => 'ASC' );
+		$query['posts_per_page'] = 3;
+		return $query;
+	}
 	if ( 'white-oaks/related-services' !== ( $block->context['query']['whiteOaksContext'] ?? '' ) ) { return $query; }
 	$ids = white_oaks_related_service_ids( get_queried_object_id() );
 	$query['post_type'] = 'service';
@@ -260,41 +269,27 @@ function white_oaks_unlink_services_breadcrumb( $crumbs ) {
 	return $crumbs;
 }
 add_filter( 'rank_math/frontend/breadcrumb/items', 'white_oaks_unlink_services_breadcrumb', 30 );
+add_filter( 'beanstalk_breadcrumb_crumbs', 'white_oaks_unlink_services_breadcrumb', 30 );
 
-/** Apply the same grouping rule to editable core-block pillar breadcrumbs. */
-function white_oaks_unlink_pillar_services_breadcrumb( $html, $block ) {
-	$classes = preg_split( '/\s+/', $block['attrs']['className'] ?? '' );
-	if ( ! in_array( 'service-pillar-hero__breadcrumbs', $classes, true ) ) {
-		return $html;
+/**
+ * Mirrors white_oaks_service_breadcrumb_items() in the Breadcrumbs block's
+ * editor preview, where Rank Math's item filters do not run. On the page the
+ * Rank Math trail already carries the Services label.
+ *
+ * @param array $crumbs  Crumbs: [label, url], Home first, post last.
+ * @param int   $post_id Post being shown.
+ * @return array
+ */
+function white_oaks_breadcrumb_block_services_label( $crumbs, $post_id ) {
+	if ( ! $post_id || 'service' !== get_post_type( $post_id ) || count( $crumbs ) < 2 ) {
+		return $crumbs;
 	}
-	return preg_replace_callback( '/<a\b[^>]*>.*?<\/a>/is', static function ( $match ) {
-		$processor = new WP_HTML_Tag_Processor( $match[0] );
-		if ( $processor->next_tag( 'A' ) && white_oaks_is_services_breadcrumb_url( $processor->get_attribute( 'href' ) ?? '' ) ) {
-			return preg_replace( '/^<a\b[^>]*>(.*?)<\/a>$/is', '$1', $match[0] );
-		}
-		return $match[0];
-	}, $html );
-}
-add_filter( 'render_block_core/group', 'white_oaks_unlink_pillar_services_breadcrumb', 20, 2 );
-
-/** Rank Math marks all unlinked labels as last; reserve bold for the current page. */
-function white_oaks_service_breadcrumb_html( $html ) {
-	$processor = new WP_HTML_Tag_Processor( $html );
-	$count     = 0;
-	while ( $processor->next_tag( array( 'tag_name' => 'SPAN', 'class_name' => 'last' ) ) ) {
-		++$count;
-	}
-	$processor = new WP_HTML_Tag_Processor( $html );
-	$index     = 0;
-	while ( $processor->next_tag( array( 'tag_name' => 'SPAN', 'class_name' => 'last' ) ) ) {
-		++$index;
-		if ( $index < $count ) {
-			$processor->remove_class( 'last' );
-			$processor->add_class( 'has-primary-shade-300-color' );
-		} else {
-			$processor->set_attribute( 'aria-current', 'page' );
+	foreach ( $crumbs as $crumb ) {
+		if ( 'services' === strtolower( trim( wp_strip_all_tags( $crumb[0] ) ) ) ) {
+			return $crumbs;
 		}
 	}
-	return $processor->get_updated_html();
+	array_splice( $crumbs, 1, 0, array( array( 'Services', '' ) ) );
+	return $crumbs;
 }
-add_filter( 'rank_math/frontend/breadcrumb/html', 'white_oaks_service_breadcrumb_html', 20 );
+add_filter( 'beanstalk_breadcrumb_crumbs', 'white_oaks_breadcrumb_block_services_label', 20, 2 );

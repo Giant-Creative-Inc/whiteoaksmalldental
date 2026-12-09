@@ -234,3 +234,18 @@ All four footer Query blocks now use a portable `whiteOaksPillar` slug rather th
 Tests: updated service integration suite passes, including sibling isolation, curated selection, pillar exclusion, parent schema category, saved footer rendering, missing-pillar behavior and private REST access. Hierarchy suite passes, including nested routes, 301 fallback, breadcrumbs and CollectionPage schema. Actual nested Dental Cleaning returns HTTP 200 and rendered footer includes its nested link. PHP lint and `git diff --check` pass. No remaining active taxonomy dependency in child PHP or footer block source. No fresh visual/browser QA was performed because layout and styling are unchanged.
 
 Inventory: existing native Query blocks and their Post Template/linked Post Title remain; query attributes and PHP filtering changed only. New blocks, presets, close-token mappings, WordPress classes, semantic classes, Tailwind utilities via `@apply`, arbitrary utilities, component stylesheets and plain CSS declarations: none. No theme.json or parent changes. No build, commit, push or deployment. Saved footer database changes must be transferred separately from theme source.
+
+## Breadcrumbs (Beanstalk Breadcrumbs block)
+
+Every hero breadcrumb is the parent theme's `beanstalk/breadcrumbs` block (`<!-- wp:beanstalk/breadcrumbs /-->`), not the `[rank_math_breadcrumb]` shortcode or hand-typed paragraphs. It prints Rank Math's own trail, so the visible crumbs match Rank Math's BreadcrumbList schema, and it previews the real trail in the editor. Markup: `nav.wp-block-beanstalk-breadcrumbs > ol > li`, current page `li[aria-current="page"]`, unlinked crumbs as plain `li` text.
+
+- **Where it is used:** treatments (and `patterns/service-starter.php`); category pages, inside `.service-pillar-hero` (and `patterns/pillar-starter.php`); and the Invisalign, White Oaks Mall, Meet Our Doctors, Contact Us and Wisdom Teeth landing pages. The Wisdom Teeth landing page now shows its real trail ("Home / Wisdom Teeth") instead of a typed-out one.
+- **Trail rules:**
+  - On the page, Rank Math's items filters add the unlinked "Services" label and parent category (`white_oaks_service_breadcrumb_items`), and unlink `/services/` and `/locations/` (`white_oaks_unlink_services_breadcrumb`, `white_oaks_unlink_noindex_parent_breadcrumbs`).
+  - The same rules are mirrored on `beanstalk_breadcrumb_crumbs` (`white_oaks_breadcrumb_block_services_label` plus the two unlink filters), so the editor preview matches.
+- **Styles:**
+  - `assets/css/shared.css`: base type and colours (links and grouping labels shade 300, separators and the current page shade 600 bold).
+  - `assets/css/components/service-section.css`: hero and ad-landing tweaks.
+  - `assets/css/components/service-pillar-hero.css`: the white, centred category-hero variant, where separators trail each crumb so "/" stays on the first line on mobile.
+  - `assets/css/components/breadcrumbs.css`: link hover.
+- **Parent theme:** this site runs Beanstalk 1.1.0, so the block is backported in the parent's `blocks/breadcrumbs/` and `inc/breadcrumbs.php`, copied verbatim from Beanstalk 1.4.1. Delete both (and the `require` in the parent `functions.php`) when upgrading the parent to 1.4.1 or later.

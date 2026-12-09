@@ -17,3 +17,4 @@ require_once get_template_directory() . '/inc/media.php';
 require_once get_template_directory() . '/inc/patterns.php';
 require_once get_template_directory() . '/inc/block-styles.php';
 require_once get_template_directory() . '/inc/cover-responsive-images.php';
+require_once get_template_directory() . '/inc/breadcrumbs.php';
