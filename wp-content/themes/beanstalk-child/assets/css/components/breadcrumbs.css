@@ -1,0 +1,5 @@
+@reference "tailwindcss";
+
+.wp-block-beanstalk-breadcrumbs a {
+  @apply transition-opacity duration-200 ease-out hover:opacity-70 focus-visible:opacity-70 focus-visible:underline motion-reduce:transition-none;
+}

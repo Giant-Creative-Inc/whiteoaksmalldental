@@ -1,0 +1,146 @@
+@reference "../tailwind.css";
+
+/*
+ * Service Explore — "Explore our care" heading with a booking button and a three-card grid.
+ */
+
+.service-explore {
+  background: var(--wp--preset--color--white);
+}
+
+.service-explore__header {
+  @apply flex flex-col items-start gap-wp-12;
+}
+
+.service-explore__header > *,
+.service-explore__header-main > * {
+  margin-block: 0;
+}
+
+.service-explore__header-main {
+  @apply flex flex-col gap-wp-12;
+}
+
+.service-explore .service-section__eyebrow {
+  font-size: var(--wp--preset--font-size--b-6);
+  font-weight: 400;
+}
+
+.service-explore .service-section__heading {
+  color: var(--wp--preset--color--care-heading, #1b2e33);
+}
+
+.service-section .service-explore__cards {
+  @apply grid grid-cols-1 gap-wp-20;
+  margin-top: var(--wp--preset--spacing--32);
+}
+
+.service-explore__card {
+  @apply flex flex-col overflow-hidden;
+  background: var(--wp--preset--color--service-card-background, #e1edf0);
+  border: 1px solid var(--wp--preset--color--primary-tint-900);
+}
+
+.service-explore__card > * {
+  margin-block: 0;
+}
+
+.service-explore__media {
+  @apply m-0 h-[260px] w-full overflow-hidden;
+}
+
+.service-explore__media img {
+  @apply size-full object-cover;
+}
+
+.service-explore__content {
+  @apply flex flex-col gap-wp-16 p-wp-32;
+}
+
+.service-explore__content > * {
+  margin-block: 0;
+}
+
+.service-explore__title {
+  @apply m-0;
+  color: var(--wp--preset--color--primary-shade-600);
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.25;
+}
+
+.service-explore__copy {
+  color: var(--wp--preset--color--primary-shade-600);
+  font-size: var(--wp--preset--font-size--b-5);
+  line-height: 1.45;
+}
+
+.service-explore__link {
+  padding-top: 8px;
+}
+
+.service-explore__link a {
+  @apply inline-flex items-center gap-wp-8 no-underline;
+  color: var(--wp--preset--color--primary);
+  font-family: var(--wp--preset--font-family--button);
+  font-size: var(--wp--preset--font-size--b-5);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.service-explore__link a::after {
+  content: "→";
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.service-explore__link a:is(:hover, :focus-visible)::after {
+  transform: translateX(4px);
+}
+
+@variant tablet {
+  .service-section .service-explore__cards {
+    @apply grid-cols-2;
+  }
+}
+
+@variant desktop {
+  .service-explore__header {
+    @apply flex-row items-end justify-between;
+  }
+
+  .service-explore .service-section__eyebrow {
+    font-size: var(--wp--preset--font-size--b-5);
+  }
+
+  .service-explore__header-main {
+    gap: 28px;
+  }
+
+  .service-section .service-explore__cards {
+    @apply grid-cols-3;
+    gap: var(--wp--preset--spacing--40);
+    margin-top: var(--wp--preset--spacing--64);
+  }
+
+  .service-explore__media {
+    height: 260px;
+  }
+
+  .service-explore__content {
+    @apply p-wp-32;
+  }
+}
+
+@variant max-desktop {
+  .service-explore .service-section__eyebrow {
+    font-size: var(--wp--preset--font-size--b-5);
+    font-weight: 700;
+    letter-spacing: 2.64px;
+  }
+}

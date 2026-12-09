@@ -149,8 +149,11 @@
 
 	const prepareForm = ( formId ) => {
 		const fields = config.forms?.[ formId ];
-		if ( fields ) {
+		if ( fields?.phone ) {
 			bindPhone( formId, fields.phone );
+		}
+		if ( [ '2', '3' ].includes( String( formId ) ) ) {
+			populateForm( formId );
 		}
 	};
 
@@ -201,5 +204,12 @@
 		window.jQuery( document ).on( 'gform_post_render', ( event, formId ) => handleFormRender( String( formId ) ) );
 	}
 
+	// Modern GF AJAX submission can run before the native submit event.
+	if ( window.gform?.utils?.addAsyncFilter ) {
+		window.gform.utils.addAsyncFilter( 'gform/submission/pre_submission', ( data ) => {
+			[ '2', '3' ].forEach( populateForm );
+			return data;
+		} );
+	}
 	prepareConfiguredForms();
 } )();

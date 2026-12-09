@@ -67,3 +67,15 @@
     @apply mt-wp-72;
   }
 }
+
+/*
+ * Trustindex shows its prev/next arrows from 1024px and pins them 1px inside
+ * the review track, with only an 8px track margin, so they cover the first
+ * and last cards. Inset the track so the cards sit 40px in (32px margin +
+ * the 8px card padding) and the 30px arrows sit in that gutter, as designed.
+ */
+@media (min-width: 1024px) {
+  .location-reviews__widget .ti-widget.ti-goog .ti-reviews-container-wrapper {
+    margin: 0 32px !important;
+  }
+}

@@ -1,0 +1,197 @@
+@reference "../tailwind.css";
+
+/*
+ * Service Process — "How it works" header and four numbered white cards.
+ */
+
+.service-process {
+  background: var(--wp--preset--color--service-card-background, #e1edf0);
+}
+
+.service-process .service-section__eyebrow {
+  color: var(--wp--preset--color--primary-shade-300);
+  font-size: var(--wp--preset--font-size--b-5);
+  font-weight: 400;
+}
+
+.service-process .service-section__heading {
+  font-size: var(--wp--preset--font-size--first-visit-heading);
+  letter-spacing: 0;
+  line-height: var(--wp--custom--line-height--first-visit-heading);
+}
+
+.service-process__aside {
+  @apply flex flex-col items-start gap-wp-12;
+}
+
+.service-process__aside > * {
+  margin-block: 0;
+}
+
+.service-process__link .wp-block-button__link {
+  color: var(--wp--preset--color--primary-shade-600);
+  font-family: var(--wp--preset--font-family--button);
+  font-size: var(--wp--preset--font-size--b-5);
+  font-weight: 700;
+  letter-spacing: 0.96px;
+  min-height: 0;
+  padding: 8px 0 9px;
+  text-transform: uppercase;
+}
+
+.service-section .service-process__steps {
+  @apply grid grid-cols-1 gap-wp-12;
+  margin-top: var(--wp--preset--spacing--32);
+}
+
+.service-process__step {
+  @apply flex flex-col bg-wp-white;
+  padding: 32px 24px;
+}
+
+.service-process__step > * {
+  margin-block: 0;
+}
+
+.service-process__number {
+  border-bottom: 1px solid rgb(31 120 132 / 0.2);
+  color: var(--wp--preset--color--primary);
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 40px;
+  font-style: italic;
+  letter-spacing: -1.5px;
+  line-height: 1;
+  padding-bottom: var(--wp--preset--spacing--24);
+}
+
+.service-process__label {
+  color: var(--wp--preset--color--primary);
+  font-family: var(--wp--preset--font-family--button);
+  font-size: var(--wp--preset--font-size--b-6);
+  font-weight: 700;
+  letter-spacing: 1.92px;
+  line-height: 18px;
+  margin-top: var(--wp--preset--spacing--24) !important;
+  text-transform: uppercase;
+}
+
+.service-process__title {
+  @apply m-0;
+  color: var(--wp--preset--color--primary-shade-600);
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.7px;
+  line-height: 1.2;
+  margin-top: var(--wp--preset--spacing--12) !important;
+}
+
+.service-process__copy {
+  color: var(--wp--preset--color--primary-shade-600);
+  font-size: var(--wp--preset--font-size--b-4);
+  line-height: 26px;
+  margin-top: var(--wp--preset--spacing--16) !important;
+}
+
+@variant tablet {
+  .service-section .service-process__steps {
+    @apply grid-cols-2;
+  }
+}
+
+@variant desktop {
+  .service-section.service-process {
+    padding-block: 130px;
+  }
+
+  .service-process .service-section__header-main {
+    gap: 28px;
+  }
+
+  .service-process__aside {
+    gap: var(--wp--preset--spacing--24);
+  }
+
+  .service-section .service-process__steps {
+    @apply grid-cols-4;
+    gap: var(--wp--preset--spacing--24);
+    margin-top: var(--wp--preset--spacing--72);
+  }
+
+  .service-process__step {
+    padding: 40px 36px;
+  }
+
+  .service-process__number {
+    font-size: 48px;
+  }
+
+  .service-process__label {
+    font-size: var(--wp--preset--font-size--b-5);
+    margin-top: 28px !important;
+  }
+
+  .service-process__title {
+    font-size: 28px;
+  }
+}
+
+@variant max-desktop {
+  .service-process__step {
+    padding: 28px 24px;
+  }
+
+  .service-process__number {
+    padding-bottom: var(--wp--preset--spacing--16);
+  }
+
+  .service-process__label {
+    margin-top: var(--wp--preset--spacing--20) !important;
+  }
+
+  .service-process__title,
+  .service-process__copy {
+    margin-top: var(--wp--preset--spacing--8) !important;
+  }
+
+  .service-process .service-section__eyebrow {
+    font-weight: 700;
+    letter-spacing: 2.5px;
+  }
+
+  .service-process .service-section__lead {
+    font-size: 15px;
+    line-height: 22px;
+  }
+
+  .service-process__link .wp-block-button__link {
+    letter-spacing: 1px;
+  }
+
+  .service-process__number {
+    font-size: 36px;
+    letter-spacing: -1px;
+  }
+
+  .service-process__label {
+    letter-spacing: 1.6px;
+    line-height: 16px;
+  }
+
+  .service-process__title {
+    font-size: 22px;
+    letter-spacing: -0.4px;
+    line-height: 26px;
+  }
+
+  .service-process__copy {
+    line-height: 24px;
+  }
+}
+
+@variant desktop {
+  .service-process .service-section__heading {
+    letter-spacing: -3.1104px;
+    line-height: 0.96;
+  }
+}

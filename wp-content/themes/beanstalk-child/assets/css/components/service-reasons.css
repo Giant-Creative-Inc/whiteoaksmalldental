@@ -1,0 +1,113 @@
+@reference "../tailwind.css";
+
+/*
+ * Service Reasons — "Why patients choose" heading and four icon columns
+ * separated by a top rule. Stacks to a single column on mobile.
+ */
+
+.service-section.service-reasons {
+  background: var(--wp--preset--color--experience-background);
+  padding-top: 0;
+}
+
+.service-reasons__heading {
+  max-width: 700px;
+}
+
+.service-section .service-reasons__list {
+  @apply grid grid-cols-1 gap-wp-24;
+  margin-top: var(--wp--preset--spacing--32);
+}
+
+.service-reasons__item {
+  @apply flex flex-col gap-wp-16 pt-wp-24;
+  border-top: 1px solid rgb(31 120 132 / 0.25);
+}
+
+.service-reasons__item > * {
+  margin-block: 0;
+}
+
+.service-section .service-reasons__icon {
+  @apply grid place-items-center;
+  border: 1px solid rgb(12 48 53 / 0.15);
+  border-radius: 999px;
+  height: 68px;
+  margin-bottom: 4px;
+  width: 68px;
+}
+
+.service-reasons__icon img {
+  height: 34px;
+  width: 34px;
+}
+
+.service-reasons__title {
+  @apply m-0;
+  color: var(--wp--preset--color--primary-shade-600);
+  font-family: var(--wp--preset--font-family--heading);
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: -0.54px;
+  line-height: 30px;
+}
+
+.service-reasons__copy {
+  color: rgb(12 48 53 / 0.8);
+  font-size: var(--wp--preset--font-size--b-4);
+  line-height: 26px;
+}
+
+@variant tablet {
+  .service-section .service-reasons__list {
+    @apply grid-cols-2;
+  }
+}
+
+@variant desktop {
+
+  .service-section .service-reasons__list {
+    @apply grid-cols-4;
+    gap: var(--wp--preset--spacing--40);
+    margin-top: var(--wp--preset--spacing--72);
+  }
+
+  .service-reasons__item {
+    @apply pt-wp-32;
+  }
+
+  .service-reasons__title {
+    font-size: 24px;
+  }
+}
+
+@variant max-desktop {
+  .service-reasons__item {
+    @apply gap-wp-12;
+  }
+
+  .service-section .service-reasons__icon {
+    height: 56px;
+    margin-bottom: 0;
+    width: 56px;
+  }
+
+  .service-reasons__icon img {
+    height: 28px;
+    width: 28px;
+  }
+
+  .service-reasons__title {
+    line-height: 28px;
+  }
+
+  .service-reasons__copy {
+    line-height: 24px;
+  }
+}
+
+@variant max-tablet {
+  .service-reasons .service-section__heading {
+    letter-spacing: -0.8px;
+  }
+}
