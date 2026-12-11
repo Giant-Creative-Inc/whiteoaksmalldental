@@ -7,6 +7,9 @@
   --transform-origin-service-wisdom-hero-desktop: var(--wp--custom--service-qa--wisdom-hero-desktop-position);
   --transform-origin-service-wisdom-hero-mobile: var(--wp--custom--service-qa--wisdom-hero-mobile-position);
   --object-position-service-cleaning-hero: var(--wp--custom--service-qa--cleaning-hero-position);
+  --object-position-service-wisdom-hero-phone: var(--wp--custom--service-qa--wisdom-hero-phone-position);
+  --object-position-service-surgical-hero-phone: var(--wp--custom--service-qa--surgical-hero-phone-position);
+  --object-position-service-orthodontics-hero-desktop: var(--wp--custom--service-qa--orthodontics-hero-desktop-position);
 }
 @custom-variant service-tablet (@media (min-width: 421px) and (max-width: 1024px));
 
@@ -62,6 +65,9 @@
   :is(.single-service, .page-template-ad-landing) :is(.home-faqs__item, .landing-faqs__item) summary span { @apply font-normal leading-normal; }
   :is(.single-service, .page-template-ad-landing) :is(.home-faqs__item, .landing-faqs__item) summary strong { @apply size-wp-24; }
   .single-service .invisalign-hero__media img { @apply h-service-hero-image object-cover; }
+  /* QA-018: phone heroes follow the 375px Figma frames (whole jaw; patient and working area). */
+  .postid-750 .invisalign-hero__media img { @apply object-service-wisdom-hero-phone scale-100; }
+  .postid-746 .invisalign-hero__media img { @apply object-service-surgical-hero-phone; }
 }
 @variant service-tablet {
   :is(.single-service, .page-template-ad-landing) :is(.first-visit__media, .landing-first-visit__media) { @apply h-auto aspect-3/2; }
@@ -74,6 +80,8 @@
 @variant desktop {
   .postid-750 .invisalign-hero__media img { @apply object-service-wisdom-hero-desktop origin-service-wisdom-hero-desktop scale-(--wp--custom--service-qa--wisdom-hero-desktop-scale); }
   .postid-423 .invisalign-hero__media img { @apply object-service-cleaning-hero; }
+  /* QA-017: keep the whole smile and a right margin, as in Figma. */
+  .postid-737 .invisalign-hero__media img { @apply object-service-orthodontics-hero-desktop; }
   :is(.single-service, .page-template-ad-landing) :is(.first-visit__header, .landing-first-visit__header) .wp-block-button,
   :is(.single-service, .page-template-ad-landing) :is(.first-visit__header, .landing-first-visit__header) .wp-block-button__link { @apply w-auto basis-auto; }
   .single-service .invisalign-hero h1 { @apply max-w-service-hero-copy; }
