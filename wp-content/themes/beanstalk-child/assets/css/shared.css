@@ -402,6 +402,11 @@
       @apply px-wp-16! py-wp-16 font-button text-b-5 font-bold;
     }
 
+    /* QA-007: group rows clip overflow for their rounded corners, so draw focus rings inside them. */
+    .site-header__nav .wp-block-navigation__responsive-container-content > .wp-block-navigation__container > .site-header__services > .wp-block-navigation__submenu-container > .wp-block-navigation-item > :is(.wp-block-navigation-item__content, .wp-block-navigation__submenu-icon):focus-visible {
+      @apply rounded-lg outline-2 -outline-offset-2 outline-primary;
+    }
+
     .site-header__nav .wp-block-navigation__responsive-container-content .site-header__services .wp-block-navigation__submenu-container .wp-block-navigation__submenu-container {
       @apply flex-col gap-wp-4 bg-wp-white! px-wp-8!;
     }
