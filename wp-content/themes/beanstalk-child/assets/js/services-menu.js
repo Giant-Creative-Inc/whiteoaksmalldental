@@ -15,6 +15,59 @@ function inTriangle(point, a, b, c) {
   return !(signs.some((value) => value < 0) && signs.some((value) => value > 0));
 }
 
+// Mobile overlay keyboard cycle (QA-006, QA-007). Core stores the dialog's first/last
+// focusable once, and the Our Services submenu overwrites them with its own toggle while
+// its groups are still hidden, trapping Tab. The header Book a Visit link also sits
+// outside core's dialog. Recompute the visible cycle on every Tab instead.
+const overlaySelector = '.site-header__nav .wp-block-navigation__responsive-container.is-menu-open';
+const focusableSelector = 'a[href], button:not([disabled]):not([aria-hidden]), [tabindex]:not([tabindex^="-"])';
+const isVisible = (element) => (typeof element.checkVisibility === 'function'
+  ? element.checkVisibility({ checkVisibilityCSS: true })
+  : element.offsetParent !== null);
+
+function overlayParts() {
+  const overlay = document.querySelector(overlaySelector);
+  if (!overlay) return null;
+  const close = overlay.querySelector('.wp-block-navigation__responsive-container-close');
+  const cta = document.querySelector('.site-header__cta a[href]');
+  const items = [...overlay.querySelectorAll(focusableSelector)].filter((element) => element !== close);
+  // Visual order: Book a Visit, the menu items, then Close menu.
+  const cycle = [cta, ...items, close].filter((element) => element && isVisible(element));
+  return { overlay, close, cta, cycle };
+}
+
+function closeOverlay(parts) {
+  parts.close?.click();
+  document.querySelector('.site-header__nav .wp-block-navigation__responsive-container-open')?.focus();
+}
+
+document.addEventListener('keydown', (event) => {
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+  const parts = overlayParts();
+  if (!parts) return;
+  const active = document.activeElement;
+  if (event.key === 'Escape' && parts.cta && parts.cta === active) {
+    event.preventDefault();
+    closeOverlay(parts);
+    return;
+  }
+  if (event.key !== 'Tab' || !parts.cycle.length) return;
+  const index = parts.cycle.indexOf(active);
+  const step = event.shiftKey ? -1 : 1;
+  const next = index === -1
+    ? parts.cycle[event.shiftKey ? parts.cycle.length - 1 : 0]
+    : parts.cycle[(index + step + parts.cycle.length) % parts.cycle.length];
+  event.preventDefault();
+  event.stopPropagation();
+  next.focus();
+}, true);
+
+// Leaving via Book a Visit (it can link within the current page) closes the overlay.
+document.addEventListener('click', (event) => {
+  const parts = overlayParts();
+  if (parts?.cta && parts.cta.contains(event.target)) parts.close?.click();
+}, true);
+
 store('white-oaks/services-menu', {
   actions: {
     openDesktopHover(event) {

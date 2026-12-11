@@ -327,6 +327,11 @@
       @apply m-0;
     }
 
+    /* QA-006: Book a Visit joins the open menu's Tab cycle; its white ring vanishes on the white overlay. */
+    html.has-modal-open .site-header__cta .wp-block-button__link:focus-visible {
+      @apply outline-2 outline-offset-2 outline-primary;
+    }
+
     .site-header__nav .wp-block-navigation__responsive-close,
     .site-header__nav .wp-block-navigation__responsive-dialog {
       @apply min-h-full;
