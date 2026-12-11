@@ -202,4 +202,13 @@
     letter-spacing: -1px;
     line-height: 34px;
   }
+
+  /* QA-014: mobile Figma lists the four program tiles before Book Appointment. */
+  .service-coverage__programs-lead {
+    display: contents;
+  }
+
+  .service-coverage__programs-lead > .wp-block-buttons {
+    order: 1;
+  }
 }
