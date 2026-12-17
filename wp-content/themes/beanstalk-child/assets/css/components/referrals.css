@@ -1,0 +1,318 @@
+@reference "../tailwind.css";
+
+/*
+ * Referrals — /referrals/ landing page for referring dental offices.
+ * Hero, three-step "How it works", the secure form card, and the
+ * contact + PHIPA privacy band. Loaded only where the `referrals` marker is.
+ */
+
+html:has(.referrals) {
+	scroll-behavior: smooth;
+}
+
+.referrals {
+	@apply box-border w-full bg-experience-background;
+	max-width: none;
+	margin-inline: calc(50% - 50vw);
+	width: 100vw;
+}
+
+.referrals.has-global-padding {
+	padding-inline: 0;
+}
+
+.referrals :where(.has-global-padding) {
+	padding-inline: 0;
+}
+
+.referrals__inner {
+	@apply mx-auto box-border w-full max-w-none px-site-gutter;
+}
+
+.referrals h1,
+.referrals h2,
+.referrals h3,
+.referrals p {
+	@apply m-0;
+}
+
+.referrals__eyebrow {
+	@apply font-button text-b-6 font-bold uppercase text-primary;
+	letter-spacing: 0.12em;
+}
+
+.referrals h2 {
+	@apply font-heading font-normal text-primary-shade-600;
+	font-size: clamp(32px, 4vw, 57.6px);
+	line-height: 1.1;
+	letter-spacing: -0.045em;
+}
+
+.referrals__lead {
+	@apply text-b-4;
+	color: color-mix(in srgb, var(--wp--preset--color--primary-shade-600) 68%, transparent);
+	line-height: 1.6;
+	max-width: var(--wp--preset--spacing--512);
+}
+
+/* Hero */
+
+.referrals-hero {
+	@apply flex flex-col gap-wp-24 pt-wp-72 pb-wp-64;
+	max-width: var(--wp--preset--spacing--960);
+}
+
+.referrals-hero h1 {
+	font-size: clamp(44px, 6.4vw, 96px);
+	line-height: 0.95;
+	letter-spacing: clamp(-2px, -0.4vw, -5.5px);
+}
+
+.referrals-hero .referrals__lead {
+	@apply text-b-3;
+	line-height: 1.65;
+}
+
+.referrals-hero__actions {
+	@apply m-0 flex flex-wrap gap-wp-12;
+	margin-top: var(--wp--preset--spacing--12) !important;
+}
+
+/* How it works */
+
+.referrals-steps {
+	@apply border-0 border-t border-solid border-primary/20 py-wp-64;
+}
+
+.referrals-steps__header {
+	@apply flex flex-col gap-wp-12;
+}
+
+.referrals-steps__list {
+	@apply grid grid-cols-1 gap-wp-12;
+	margin-top: var(--wp--preset--spacing--40) !important;
+}
+
+.referrals-steps__step {
+	@apply m-0 flex flex-col bg-white;
+	padding: 32px 28px;
+}
+
+.referrals-steps__number {
+	border-bottom: 1px solid rgb(31 120 132 / 0.2);
+	color: var(--wp--preset--color--primary);
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 44px;
+	font-style: italic;
+	letter-spacing: -1.5px;
+	line-height: 1;
+	padding-bottom: var(--wp--preset--spacing--20);
+}
+
+.referrals-steps__step h3 {
+	@apply font-heading font-normal text-primary-shade-600;
+	font-size: 26px;
+	letter-spacing: -0.6px;
+	line-height: 1.2;
+	margin-top: var(--wp--preset--spacing--24) !important;
+}
+
+.referrals-steps__step p:not(.referrals-steps__number) {
+	@apply text-b-4 text-primary-shade-600;
+	line-height: 26px;
+	margin-top: var(--wp--preset--spacing--12) !important;
+}
+
+/* Form card */
+
+.referrals-form {
+	@apply pb-wp-64;
+	scroll-margin-top: calc(var(--wp--custom--doctors--sticky-offset-desktop) + var(--wp--preset--spacing--24));
+}
+
+.referrals-form__card {
+	@apply box-border min-w-0 border border-solid border-primary/20 bg-white;
+	padding: 54px;
+	max-width: var(--wp--preset--spacing--960);
+}
+
+.referrals-form__header {
+	@apply mb-wp-32 flex flex-col gap-wp-12;
+}
+
+.referrals-form__embed {
+	@apply min-w-0;
+}
+
+.referrals-form__urgent {
+	@apply font-button text-b-5;
+	color: color-mix(in srgb, var(--wp--preset--color--primary-shade-600) 68%, transparent);
+	margin-top: var(--wp--preset--spacing--24) !important;
+}
+
+.referrals-form__urgent a {
+	@apply font-bold text-primary;
+}
+
+/* Contact + privacy band */
+
+.referrals-contact {
+	@apply grid min-w-0 items-stretch gap-wp-32 pb-wp-72;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.referrals-contact > * {
+	margin-block-start: 0;
+}
+
+.referrals-contact__card {
+	@apply box-border flex min-w-0 flex-col bg-primary text-white;
+	padding: 48px 56px;
+}
+
+.referrals-contact__card h2 {
+	@apply text-white;
+	font-size: clamp(30px, 3.2vw, 46px);
+}
+
+.referrals-contact__details {
+	@apply border-0 border-t border-solid border-white/25;
+	margin-top: var(--wp--preset--spacing--32) !important;
+}
+
+.referrals-contact__detail {
+	@apply m-0 border-0 border-b border-solid border-white/25 py-wp-20;
+}
+
+.referrals-contact__label {
+	@apply block font-button font-bold uppercase text-white/60;
+	font-size: 10px;
+	letter-spacing: 1.3px;
+	line-height: 15px;
+	margin-bottom: 8px !important;
+}
+
+.referrals-contact__value,
+.referrals-contact__value a {
+	@apply font-heading font-normal text-white no-underline;
+	font-size: 26px;
+	line-height: 1.3;
+	overflow-wrap: anywhere;
+}
+
+.referrals-contact__value a:hover {
+	@apply underline;
+}
+
+.referrals-contact__value a:focus-visible {
+	outline: 2px solid var(--wp--preset--color--white);
+	outline-offset: 3px;
+}
+
+.referrals-contact__privacy {
+	@apply box-border flex min-w-0 flex-col gap-wp-16 border border-solid border-primary/20;
+	padding: 48px 56px;
+	background: var(--wp--preset--color--service-card-background, #e1edf0);
+}
+
+.referrals-contact__privacy h2 {
+	font-size: clamp(26px, 2.6vw, 36px);
+}
+
+.referrals-contact__privacy p:not(.referrals__eyebrow) {
+	@apply text-b-5;
+	color: color-mix(in srgb, var(--wp--preset--color--primary-shade-600) 78%, transparent);
+	line-height: 1.65;
+}
+
+.referrals-contact__privacy ul {
+	@apply m-0 flex flex-col gap-wp-8 text-b-5;
+	color: color-mix(in srgb, var(--wp--preset--color--primary-shade-600) 78%, transparent);
+	line-height: 1.6;
+	padding-left: 1.2em;
+}
+
+@media (min-width: 768px) {
+	.referrals-steps__list {
+		@apply grid-cols-3;
+		gap: var(--wp--preset--spacing--24);
+	}
+}
+
+@media (max-width: 1024px) {
+	.referrals-hero {
+		@apply pt-wp-48 pb-wp-48;
+	}
+
+	.referrals-steps {
+		@apply py-wp-48;
+	}
+
+	.referrals-contact {
+		@apply grid-cols-1;
+	}
+
+	.referrals-form__card,
+	.referrals-contact__card,
+	.referrals-contact__privacy {
+		@apply p-wp-40;
+	}
+}
+
+@media (max-width: 767px) {
+	.referrals-hero {
+		@apply gap-wp-16 pt-wp-24 pb-wp-40;
+	}
+
+	.referrals-hero .referrals__lead {
+		@apply text-b-4;
+		line-height: 1.5;
+	}
+
+	.referrals-hero__actions .wp-block-button,
+	.referrals-hero__actions .wp-block-button__link {
+		@apply w-full;
+	}
+
+	.referrals-steps {
+		@apply py-wp-40;
+	}
+
+	.referrals-steps__step {
+		padding: 24px;
+	}
+
+	.referrals-steps__number {
+		font-size: 36px;
+	}
+
+	.referrals-steps__step h3 {
+		font-size: 22px;
+		margin-top: var(--wp--preset--spacing--16) !important;
+	}
+
+	.referrals-form {
+		@apply pb-wp-40;
+	}
+
+	.referrals-form__card,
+	.referrals-contact__card,
+	.referrals-contact__privacy {
+		@apply p-wp-24;
+	}
+
+	.referrals-contact {
+		@apply pb-wp-40;
+	}
+
+	.referrals-contact__value,
+	.referrals-contact__value a {
+		@apply text-b-3;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html:has(.referrals) {
+		scroll-behavior: auto;
+	}
+}

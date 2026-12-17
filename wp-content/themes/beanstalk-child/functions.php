@@ -415,6 +415,8 @@ function white_oaks_component_styles() {
 	$compatibility    = array(
 		'home-sections' => array( 'meet-dentists', 'home-faqs', 'footer-cta' ),
 		'forms'         => array( 'gravityforms/form', '[gravityform', 'contact-section__form-embed' ),
+		// The bare slug would also match a link to /referrals/ in page content.
+		'referrals'     => array( 'referrals__inner' ),
 	);
 	$component_assets = glob( $build_directory . '/*.min.css' );
 
