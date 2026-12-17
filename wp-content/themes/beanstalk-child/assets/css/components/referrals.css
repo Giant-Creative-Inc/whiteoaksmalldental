@@ -10,11 +10,14 @@ html:has(.referrals) {
 	scroll-behavior: smooth;
 }
 
+/*
+ * Full-bleed band: .referrals is alignfull inside the padded post content, so
+ * WordPress's own root-padding breakout spans the page. No 100vw, which would
+ * include a visible scrollbar's width and cause horizontal scroll.
+ */
 .referrals {
-	@apply box-border w-full bg-experience-background;
+	@apply box-border bg-experience-background;
 	max-width: none;
-	margin-inline: calc(50% - 50vw);
-	width: 100vw;
 }
 
 .referrals.has-global-padding {
