@@ -2,7 +2,7 @@
 
 /*
  * Referrals — /referrals/ landing page for referring dental offices.
- * Hero, three-step "How it works", the secure form card, and the
+ * Hero (shared interior hero), three-step "How it works", the secure form card, and the
  * contact + PHIPA privacy band. Loaded only where the `referrals` marker is.
  */
 
@@ -55,33 +55,24 @@ html:has(.referrals) {
 	max-width: var(--wp--preset--spacing--512);
 }
 
-/* Hero */
+/*
+ * Hero: the shared interior page hero (.invisalign-hero in shared.css), as on
+ * Meet Our Doctors and the location page. Only the brief's eyebrow line needs
+ * spacing here: it takes the breadcrumb-to-heading gap, and the H1 sits close under it.
+ */
 
-.referrals-hero {
-	@apply flex flex-col gap-wp-24 pt-wp-72 pb-wp-64;
-	max-width: var(--wp--preset--spacing--960);
+.referrals-hero > .wp-block-column:first-child > .referrals__eyebrow {
+	margin-block: var(--wp--custom--page-hero--heading-gap-desktop) 0;
 }
 
-.referrals-hero h1 {
-	font-size: clamp(44px, 6.4vw, 96px);
-	line-height: 0.95;
-	letter-spacing: clamp(-2px, -0.4vw, -5.5px);
-}
-
-.referrals-hero .referrals__lead {
-	@apply text-b-3;
-	line-height: 1.65;
-}
-
-.referrals-hero__actions {
-	@apply m-0 flex flex-wrap gap-wp-12;
-	margin-top: var(--wp--preset--spacing--12) !important;
+.referrals-hero > .wp-block-column:first-child > .referrals__eyebrow + .wp-block-heading {
+	margin-block-start: var(--wp--preset--spacing--16);
 }
 
 /* How it works */
 
 .referrals-steps {
-	@apply border-0 border-t border-solid border-primary/20 py-wp-64;
+	@apply py-wp-64;
 }
 
 .referrals-steps__header {
@@ -239,10 +230,6 @@ html:has(.referrals) {
 }
 
 @media (max-width: 1024px) {
-	.referrals-hero {
-		@apply pt-wp-48 pb-wp-48;
-	}
-
 	.referrals-steps {
 		@apply py-wp-48;
 	}
@@ -259,18 +246,8 @@ html:has(.referrals) {
 }
 
 @media (max-width: 767px) {
-	.referrals-hero {
-		@apply gap-wp-16 pt-wp-24 pb-wp-40;
-	}
-
-	.referrals-hero .referrals__lead {
-		@apply text-b-4;
-		line-height: 1.5;
-	}
-
-	.referrals-hero__actions .wp-block-button,
-	.referrals-hero__actions .wp-block-button__link {
-		@apply w-full;
+	.referrals-hero > .wp-block-column:first-child > .referrals__eyebrow {
+		margin-block-start: var(--wp--preset--spacing--24);
 	}
 
 	.referrals-steps {
