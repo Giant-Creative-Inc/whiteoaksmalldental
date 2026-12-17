@@ -1,5 +1,16 @@
 @reference "./tailwind.css";
 
+/*
+ * Stop sideways page scroll. Full-bleed patterns here size against 100vw (the
+ * hero photo bleed, the root gutter, some full-width bands), and 100vw includes
+ * the width of an always-visible scrollbar (Windows, or macOS set to show
+ * scrollbars), so they overhang the page by that much. clip, unlike hidden,
+ * does not create a scroll container, so the sticky header keeps working.
+ */
+.wp-site-blocks {
+  overflow-x: clip;
+}
+
 @variant max-desktop {
   .wp-site-blocks :where(h1) {
     letter-spacing: var(--wp--custom--letter-spacing--h-1-mobile);
