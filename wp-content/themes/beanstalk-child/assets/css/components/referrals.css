@@ -133,7 +133,6 @@ html:has(.referrals) {
 .referrals-form__card {
 	@apply box-border min-w-0 border border-solid border-primary/20 bg-white;
 	padding: 54px;
-	max-width: var(--wp--preset--spacing--960);
 }
 
 .referrals-form__header {
