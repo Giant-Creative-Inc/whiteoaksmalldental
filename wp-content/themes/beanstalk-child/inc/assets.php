@@ -342,6 +342,8 @@ function white_oaks_component_assets( $assets ) {
 		'service-qa'    => array( 'service-qa', 'landing-first-visit', 'landing-faqs', 'landing-appointment-cta' ),
 		'home-sections' => array( 'meet-dentists', 'home-faqs', 'footer-cta', 'landing-faqs', 'landing-appointment-cta' ),
 		'forms'         => array( 'gravityforms/form', '[gravityform', 'contact-section__form-embed' ),
+		// The bare slug would also match the sitewide /referrals/ nav link.
+		'referrals'     => array( 'referrals__inner' ),
 	);
 	foreach ( glob( get_stylesheet_directory() . '/assets/css/build/components/*.min.css' ) ?: array() as $path ) {
 		$slug            = basename( $path, '.min.css' );
