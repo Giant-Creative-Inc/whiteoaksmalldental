@@ -29,6 +29,7 @@ require_once get_stylesheet_directory() . '/inc/related-services.php';
 require_once get_stylesheet_directory() . '/inc/service-about.php';
 require_once get_stylesheet_directory() . '/inc/service-schema.php';
 require_once get_stylesheet_directory() . '/inc/services-menu.php';
+require_once get_stylesheet_directory() . '/inc/referrals.php';
 
 /**
  * Registers intermediate widths used by the site's responsive image layouts.

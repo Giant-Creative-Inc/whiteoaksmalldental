@@ -13,12 +13,12 @@
 }
 .services-menu .services-menu__number { @apply block mb-wp-16 font-heading font-normal text-b-5 leading-normal text-primary tracking-normal; }
 .services-menu .services-menu__category { @apply block; }
-.services-menu .wp-block-navigation-submenu__toggle + .wp-block-navigation__submenu-icon { @apply pointer-events-none; }
+:is(.services-menu, .nav-dropdown) .wp-block-navigation-submenu__toggle + .wp-block-navigation__submenu-icon { @apply pointer-events-none; }
 @variant desktop {
   .site-header .services-menu .services-menu__all { @apply hidden; }
-  .site-header .site-header__nav .services-menu.open-on-click > .wp-block-navigation-submenu__toggle { @apply pr-wp-24; }
-  .site-header .site-header__nav .services-menu.open-on-click > .wp-block-navigation__submenu-icon { @apply -ml-wp-12 flex size-wp-12 shrink-0 items-center justify-center; }
-  .site-header .site-header__nav .services-menu.open-on-click > .wp-block-navigation__submenu-icon svg { @apply block size-full; }
+  .site-header .site-header__nav :is(.services-menu, .nav-dropdown).open-on-click > .wp-block-navigation-submenu__toggle { @apply pr-wp-24; }
+  .site-header .site-header__nav :is(.services-menu, .nav-dropdown).open-on-click > .wp-block-navigation__submenu-icon { @apply -ml-wp-12 flex size-wp-12 shrink-0 items-center justify-center; }
+  .site-header .site-header__nav :is(.services-menu, .nav-dropdown).open-on-click > .wp-block-navigation__submenu-icon svg { @apply block size-full; }
   .site-header .site-header__nav .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content,
   .site-header .site-header__nav .wp-block-navigation__container > .wp-block-navigation-item > .wp-block-navigation-item__content > .wp-block-navigation-item__label { @apply font-button text-b-6 font-semibold not-italic leading-button tracking-services-menu-navigation; }
   .site-header .site-header__nav .services-menu.has-child > .wp-block-navigation__submenu-container { @apply fixed left-1/2 -translate-x-1/2 top-services-menu-top grid grid-cols-4 gap-0 w-services-menu-width min-w-0 border border-services-menu-divider bg-services-menu-panel py-wp-32; }
@@ -44,3 +44,26 @@
 /* Keep the current destination visible independently of hover or menu state. */
 .site-header .site-header__nav .services-menu > .wp-block-navigation__submenu-container > .services-menu__group > .wp-block-navigation-item__content[aria-current="page"],
 .site-header .site-header__nav .services-menu .services-menu__group > .wp-block-navigation__submenu-container .wp-block-navigation-item__content[aria-current="page"] { @apply text-primary font-bold underline underline-offset-4; }
+
+/*
+ * Small header dropdown (Refer a Patient). Same panel colours, divider and link
+ * type as Our Services, sized to its links and dropped flush with the header's
+ * bottom edge. The nav item sits centred in the header, so half the header
+ * height below the item's centre is the header's bottom.
+ */
+@variant desktop {
+  .site-header .site-header__nav .nav-dropdown::after { @apply absolute inset-x-0 top-full; content: ""; height: calc(var(--wp--custom--doctors--sticky-offset-desktop) / 2 - 50%); }
+  .site-header .site-header__nav .nav-dropdown > .wp-block-navigation__submenu-container { @apply -left-wp-24 flex-col gap-0 border border-services-menu-divider bg-services-menu-panel py-wp-16 shadow-none; top: calc(50% + var(--wp--custom--doctors--sticky-offset-desktop) / 2); }
+  .site-header .site-header__nav .nav-dropdown > .wp-block-navigation-submenu__toggle[aria-expanded="true"] ~ .wp-block-navigation__submenu-container { @apply min-w-64; }
+  .site-header .site-header__nav .nav-dropdown > .wp-block-navigation__submenu-container > .wp-block-navigation-item { @apply w-full bg-transparent; }
+  .site-header .site-header__nav .nav-dropdown > .wp-block-navigation__submenu-container .wp-block-navigation-item__content { @apply block w-full px-wp-24 py-wp-8 font-button font-normal text-b-5 leading-normal tracking-normal text-primary-shade-600 whitespace-nowrap transition-colors duration-150 hover:text-primary hover:underline focus-visible:text-primary focus-visible:underline; }
+}
+
+/* Mobile menu: the dropdown's links sit as light rows under the toggle. */
+@variant max-desktop {
+  .site-header .site-header__nav .wp-block-navigation__responsive-container-content .nav-dropdown > .wp-block-navigation__submenu-container { @apply flex-col gap-wp-8 bg-transparent! px-0!; }
+  .site-header .site-header__nav .wp-block-navigation__responsive-container-content .nav-dropdown > .wp-block-navigation__submenu-container > .wp-block-navigation-item { @apply w-full overflow-hidden rounded-lg bg-experience-background!; }
+  .site-header .site-header__nav .wp-block-navigation__responsive-container-content .nav-dropdown > .wp-block-navigation__submenu-container > .wp-block-navigation-item > .wp-block-navigation-item__content { @apply w-full px-wp-16! py-wp-16 font-button text-b-5 font-bold text-primary-shade-600 focus-visible:rounded-lg focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary; }
+}
+
+.site-header .site-header__nav .nav-dropdown .wp-block-navigation__submenu-container .wp-block-navigation-item__content[aria-current="page"] { @apply text-primary font-bold underline underline-offset-4; }
