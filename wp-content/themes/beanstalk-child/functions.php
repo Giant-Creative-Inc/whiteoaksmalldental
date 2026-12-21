@@ -23,6 +23,7 @@ require_once get_stylesheet_directory() . '/inc/ad-landing/bootstrap.php';
 require_once get_stylesheet_directory() . '/inc/gravity-forms-attribution.php';
 require_once get_stylesheet_directory() . '/inc/llms-txt.php';
 require_once get_stylesheet_directory() . '/inc/schema.php';
+require_once get_stylesheet_directory() . '/inc/referrals.php';
 
 /**
  * Registers intermediate widths used by the site's responsive image layouts.
