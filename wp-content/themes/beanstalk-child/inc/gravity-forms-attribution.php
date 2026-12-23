@@ -28,6 +28,24 @@ function white_oaks_gravity_forms_field_map() {
 			'referrer'       => 34,
 			'form_timestamp' => 35,
 		),
+		2 => array(
+			'utm_source'   => 8,
+			'utm_campaign' => 9,
+			'utm_term'     => 10,
+			'utm_content'  => 11,
+			'utm_medium'   => 12,
+			'gclid'        => 13,
+			'fbclid'       => 14,
+		),
+		3 => array(
+			'utm_source'   => 8,
+			'utm_campaign' => 9,
+			'utm_term'     => 10,
+			'utm_content'  => 11,
+			'utm_medium'   => 12,
+			'gclid'        => 13,
+			'fbclid'       => 14,
+		),
 	);
 }
 
@@ -36,17 +54,17 @@ function white_oaks_gravity_forms_field_map() {
  * Forms 3.0 state validation.
  *
  * Gravity Forms state validation otherwise treats any JavaScript change to a
- * Hidden field as tampering. This exception is restricted to Form 1's known
- * current and legacy attribution fields; all other fields retain their default
+ * Hidden field as tampering. This exception is restricted to each mapped form's
+ * attribution fields (plus Form 1 legacy fields); all others retain their default
  * state validation.
  *
  * @param array $form Gravity Forms form object.
  * @return array
  */
 function white_oaks_allow_client_attribution_values( $form ) {
-	$field_map              = white_oaks_gravity_forms_field_map()[1];
+	$field_map              = white_oaks_gravity_forms_field_map()[ (int) $form['id'] ] ?? array();
 	$current_attribution_ids = array_map( 'intval', array_values( array_diff_key( $field_map, array( 'phone' => true ) ) ) );
-	$legacy_attribution_ids  = array( 13, 16, 17, 18, 19, 20, 21, 22, 29 );
+	$legacy_attribution_ids  = 1 === (int) $form['id'] ? array( 13, 16, 17, 18, 19, 20, 21, 22, 29 ) : array();
 	$attribution_ids         = array_merge( $current_attribution_ids, $legacy_attribution_ids );
 
 	foreach ( $form['fields'] as $field ) {
@@ -60,6 +78,29 @@ function white_oaks_allow_client_attribution_values( $form ) {
 add_filter( 'gform_pre_render_1', 'white_oaks_allow_client_attribution_values' );
 add_filter( 'gform_pre_validation_1', 'white_oaks_allow_client_attribution_values' );
 add_filter( 'gform_pre_submission_filter_1', 'white_oaks_allow_client_attribution_values' );
+foreach ( array( 2, 3 ) as $white_oaks_landing_form_id ) {
+	add_filter( 'gform_pre_render_' . $white_oaks_landing_form_id, 'white_oaks_allow_client_attribution_values' );
+	add_filter( 'gform_pre_validation_' . $white_oaks_landing_form_id, 'white_oaks_allow_client_attribution_values' );
+	add_filter( 'gform_pre_submission_filter_' . $white_oaks_landing_form_id, 'white_oaks_allow_client_attribution_values' );
+}
+
+/** Keep landing attribution neutral in shared GET HTML; the browser fills it. */
+function white_oaks_neutral_landing_tracking( $content, $field ) {
+	if ( 'POST' === ( $_SERVER['REQUEST_METHOD'] ?? 'GET' ) ) {
+		return $content;
+	}
+	$fields = white_oaks_gravity_forms_field_map()[ (int) $field->formId ] ?? array();
+	if ( ! in_array( (int) $field->id, $fields, true ) || ! class_exists( 'WP_HTML_Tag_Processor' ) ) {
+		return $content;
+	}
+	$tags = new WP_HTML_Tag_Processor( $content );
+	while ( $tags->next_tag( 'INPUT' ) ) {
+		$tags->set_attribute( 'value', '' );
+	}
+	return $tags->get_updated_html();
+}
+add_filter( 'gform_field_content_2', 'white_oaks_neutral_landing_tracking', PHP_INT_MAX, 2 );
+add_filter( 'gform_field_content_3', 'white_oaks_neutral_landing_tracking', PHP_INT_MAX, 2 );
 
 /**
  * Enqueues attribution capture and configured form behaviour only where a
