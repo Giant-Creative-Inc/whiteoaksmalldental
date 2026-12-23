@@ -23,6 +23,7 @@ require_once get_stylesheet_directory() . '/inc/ad-landing/bootstrap.php';
 require_once get_stylesheet_directory() . '/inc/gravity-forms-attribution.php';
 require_once get_stylesheet_directory() . '/inc/llms-txt.php';
 require_once get_stylesheet_directory() . '/inc/schema.php';
+require_once get_stylesheet_directory() . '/inc/referrals.php';
 
 /**
  * Registers intermediate widths used by the site's responsive image layouts.
@@ -415,6 +416,8 @@ function white_oaks_component_styles() {
 	$compatibility    = array(
 		'home-sections' => array( 'meet-dentists', 'home-faqs', 'footer-cta' ),
 		'forms'         => array( 'gravityforms/form', '[gravityform', 'contact-section__form-embed' ),
+		// The bare slug would also match a link to /referrals/ in page content.
+		'referrals'     => array( 'referrals__inner' ),
 	);
 	$component_assets = glob( $build_directory . '/*.min.css' );
 
